@@ -1,59 +1,67 @@
-ifndef PROGRAM_HPP
+#ifndef PROGRAM-HPP
 #define PROGRAM_HPP
 #include <iostream>
 #include <string>
 #include <vector>
 using namespace std;
-#include "Room.hpp"
+#include "rooms.hpp"
+#include "utilities.hpp"
 
 class program 
 {
-
     public:
-	program();
-	void Run();
+        program();
+        void Run();
+
     private:
-	void SetupRooms();
-	Room* m_ptrCurrentRoom;
-	vector<Room*>m_rooms;
+        void SetupRooms();
+        int CreateRoom(string name, string description);
+        Room* m_ptrCurrentRoom;
+        vector<Room*> m_rooms;
+        bool n_done;
 };
 
 program::program() {
-	int CreateRoom(string name, string description);
-	m_ptrCurrentRoom = nullptr;
-	SetupRooms();
-
+    m_ptrCurrentRoom = nullptr;
+    n_done = false;
+    SetupRooms();
 }
 
 void program::Run() {
+    string userInput;
+
+    while (!n_done) {
+        m_ptrCurrentRoom->OutputRoomInfo();
+
+        userInput = Menu::GetStringLine("Where do you wish to go?");
+
+    }
 }
 
 void program::SetupRooms()
-
 {
-	int StartingRoom = CreateRoom("start room bruh");
-	int WonderlandRoom = CreateRoom = ("Wonderland", "stuff ")
+    int StartingRoom = CreateRoom("cave entrance", "ahead of you is hellfire");
+    int Bed = CreateRoom("bedroom", " there is a bed and nightlight. this is a bedroom. ");
+    int Exit = CreateRoom("Exit", "you see a door that looks like another trap.");
 
-	//m_rooms[1].Setup("Room 2", "This is the second room");
-	//m_rooms[2].Setup("Room 3", "This is the third room");
-	//m_rooms[3].Setup("Room 4", "This is the fourth room");
-	//m_rooms[4].Setup("Room 5", "This is the fifth room");
-	
-	// im killing this shit if this is not working
-	m_rooms[StartingRoom].SetNeighbors(nullptr, m_rooms[5], m_rooms[3];
+	// m_rooms[1].Setup("bedroom", " there is a bed and nightlight. this is a bedroom. ")
 
-	for (int i = 0; i < roomCount; i++)
-	{
-		m_rooms.push_back(room[i]);
-	}
-	delete[] room;
+
+    m_rooms[StartingRoom]->SetNeighbors(
+        nullptr, 
+        m_rooms[Exit], 
+        m_rooms[Bed], 
+        nullptr
+    );
+
+    m_ptrCurrentRoom = m_rooms[StartingRoom];
 }
 
 int program::CreateRoom(string name, string description)
 {
-	Room* room = new Room;
-	room->Setup(name, description);
-	m_rooms.push_back(room);
-	return m_rooms.size();
+    Room* room = new Room;
+    room->Setup(name, description);
+    m_rooms.push_back(room);
+    return static_cast<int>(m_rooms.size()) - 1;
 }
 #endif

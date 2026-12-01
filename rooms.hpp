@@ -1,16 +1,21 @@
 #ifndef ROOM_HPP 
 #define ROOM_HPP
 
+
 #include <iostream>
 #include <string>
-#include <main.cpp>
 using namespace std;
+#include "utilities.hpp"
+
+
+
 struct Room {
 	Room();
 	Room(string name, string description);
 	void SetNeighbors(Room* ptrNorth, Room* ptrSouth, Room* ptrEast, Room* ptrWest);
 	void Setup(string name = " ", string description = " ");
 
+	void OutputRoomInfo();
 	void OutputNeighbors();
 
 
@@ -44,13 +49,32 @@ void Room::Setup(string name, string description)
 	ptrNeighborEast = nullptr;
 	ptrNeighborWest = nullptr;
 }
+
+void Room::OutputRoomInfo() {
+
+	Menu::ClearScreen();
+	Menu::Header(name);
+	cout << "\t" << description << endl;
+	OutputNeighbors();
+	cout << endl << endl;
+
+}
 void Room::OutputNeighbors()
 { 
-	cout << "You can go : " << endl;
-	if (ptrNeighborNorth != nullptr) { cout << "North" << endl; }
-	if (ptrNeighborSouth != nullptr) { cout << "South" << endl; }
-	if (ptrNeighborEast != nullptr) { cout << "East" << endl; }
-	if (ptrNeighborWest != nullptr) { cout << "West" << endl; }
+	cout << " you can go : " << endl;
+	if (ptrNeighborNorth != nullptr) {
+		cout << " (N)orth" << endl;
+	}
+	if (ptrNeighborSouth != nullptr) {
+		cout << " (S)outh" << endl;
+	}
+	if (ptrNeighborEast != nullptr) {
+		cout << " (E)ast" << endl;
+	}
+	if (ptrNeighborWest != nullptr) {
+		cout << " (W)est" << endl;
+	}
 	cout << endl;
 }
 #endif
+
