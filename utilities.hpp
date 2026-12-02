@@ -2,6 +2,7 @@
 #define UTILITIES_HPP
 #include <iostream>
 #include <string>
+#include <sstream>
 using namespace std;
 
 class Menu {
@@ -65,7 +66,7 @@ public :
 #if defined(_WIN32) || defined (_WIN64) || defined (_CYGWIN)
 		system("pause");
 #else
-		cout << "Press enter to continue...";
+		cout << "Press ENTER to continue..." << endl;
 		cin.ignore(numeric_limits<streamsize>::max(), '\n');
 #endif
 	}
@@ -73,11 +74,86 @@ public :
 	
 
 };
+class stringUtil
+{
+public:
+	template <typename T>
+	static string ToString(const T& value);
+	static int StringToInt(const string& str);
+	static string ToUpper(const string& val);
+	static string ToLower(const string& val);
+	string ColumnText(int colWidth, const string& text);
+	static string ColumnText(int colWidth, const string& text, char fillchar = ' ');
 
 
+ };
 
+template <typename T>
+string stringUtil::ToString(const T& value)
 
+{
+	stringstream ss;
+	ss << value;
+	return ss.str();
+}
+
+int stringUtil::StringToInt(const string& str)
+
+{
+	istringstream ss(str);
+	int val;
+	ss >> val;
+	return val;
+}
+
+string stringUtil::ToUpper(const string& val)
+
+{
+	string upper = "";
+	for (unsigned int i = 0; i < val.size(); i++)
+	{
+		upper += toupper(val[i]);
+
+	}
+	return upper;
+}
+
+string stringUtil::ToLower(const string& val)
+
+{
+	string upper = "";
+	for (unsigned int i = 0; i < val.size(); i++)
+	{
+		upper += tolower(val[i]);
+	}
+	return upper;
+}
+
+string stringUtil::ColumnText(int colWidth, const string& text)
+
+{
+	string adjusted = text;
+	for ( int i = 0; i < colWidth - text.size(); i++)
+	{
+		adjusted += " ";
+	}
+	return adjusted;
+}
+
+inline string stringUtil::ColumnText(int colWidth, const string& text, char fillchar)
+{
+	return string();
+}
 
 
 #endif 
+
+
+
+
+
+
+
+
+
 
