@@ -7,7 +7,13 @@
 using namespace std;
 #include "utilities.hpp"
 
-
+enum Directions {
+	NORTH = 1,
+	WEST = 2,
+	CENTER = 3,
+	EAST = 4,
+	SOUTH = 5
+};
 
 struct Room {
 	Room();
@@ -17,6 +23,8 @@ struct Room {
 
 	void OutputRoomInfo();
 	void OutputNeighbors();
+	bool CanGo(Directions direction);
+	
 
 
 	string name;
@@ -61,20 +69,41 @@ void Room::OutputRoomInfo() {
 }
 void Room::OutputNeighbors()
 { 
-	cout << " you can go : " << endl;
+	cout << "        You can go : " << endl;
 	if (ptrNeighborNorth != nullptr) {
-		cout << " (N)orth" << endl;
+		cout << "          (N)orth" << endl;
 	}
 	if (ptrNeighborSouth != nullptr) {
-		cout << " (S)outh" << endl;
+		cout << "          (S)outh" << endl;
 	}
 	if (ptrNeighborEast != nullptr) {
-		cout << " (E)ast" << endl;
+		cout << "          (E)ast" << endl;
 	}
 	if (ptrNeighborWest != nullptr) {
-		cout << " (W)est" << endl;
+		cout << "          (W)est" << endl;
 	}
 	cout << endl;
 }
+bool Room::CanGo( Directions direction) 
+{
+	if (direction == NORTH && ptrNeighborNorth != nullptr) {
+		return true;
+	}
+	else if (direction == SOUTH && ptrNeighborSouth != nullptr) {
+		return true;
+	}
+	else if (direction == EAST && ptrNeighborEast != nullptr) {
+		return true;
+	}
+	else if (direction == WEST && ptrNeighborWest != nullptr) {
+		return true;
+
+	}
+	else {
+		return false;
+	}
+}
 #endif
+
+
 
