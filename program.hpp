@@ -7,6 +7,7 @@
 using namespace std;
 #include "rooms.hpp"
 #include "utilities.hpp"
+#include "obstacles.h"
 
 class program
 {
@@ -22,12 +23,16 @@ private:
     vector<Room*> m_rooms;
     bool n_done;
     bool m_returnToMenu; 
+    bool m_gameWon;
+    bool m_gameLost;
 };
 
 program::program() {
     m_ptrCurrentRoom = nullptr;
     n_done = false;
     m_returnToMenu = false;
+    m_gameWon = false;
+    m_gameLost = false;
     SetupRooms();
 }
 
@@ -42,17 +47,17 @@ void program::Run() {
 
         cout << "   Welcome Player.\n\n";
 
-        cout << "|----------------------------------------------------------------|\n\n";
+        cout << "----------------------------------------------------------------\n";
         cout << "You are a salaryman on his day off. Your name is John Work. Not that it matters. \n\n";
         cout << "Woken up in a strange mannor. \n\n";
         cout << "Find a way to leave, defeat enemies, the works.\n\n";
-        cout << "|----------------------------------------------------------------|\n\n";
+        cout << "----------------------------------------------------------------\n";
 
-        cout << "1. Play the game\n\n";
-        cout << "2. Instructions\n\n";
-        cout << "3. Quit \n\n";
-        cout << "4. Load\n\n";
-        cout << "5. Save \n\n";
+        cout << "1. Play the game\n";
+        cout << "2. Instructions\n";
+        cout << "3. Quit \n";
+        cout << "4. Load\n";
+        cout << "5. Save\n";
 
 
         cout << "Type the number of your choice and press ENTER : \n\n";
@@ -63,18 +68,32 @@ void program::Run() {
 
         switch (menuChoice) {
         case 1:
-            while (!n_done)
+           
+            m_returnToMenu = false;
+			m_gameWon = false;
+			m_gameLost = false;
+            obstacles();
+
+            while (!n_done && !m_returnToMenu && !m_gameWon && !m_gameLost)
             {
                 m_ptrCurrentRoom->OutputRoomInfo();
+
                 string status = HandleUserInput();
-                cout << "\n" << status << "\n\n" << endl;
+                cout << "\n" << status << "\n\n";
+
                 Menu::Pause();
             }
-
-            cout << "You chose to play the game. Wise guy\n";
-
-            cin.get();
-            Menu::Pause();
+            if (m_gameWon)
+            {
+                cout << "Congratulations! You can finally leave this hellhole! Not me though. I'm stuck here for at least the next four years.\n";
+                Menu::Pause();
+            }
+            else if (m_gameLost)
+            {
+                cout << "Game Over! You have lost the game. How? \n";
+                Menu::Pause();
+			}
+            
             break;
 
         case 2:
@@ -86,7 +105,10 @@ void program::Run() {
             cout << "South or s.\n";
             cout << "East or e.\n";
             cout << "West or w.\n";
-            cout << "You can also type quit or q to quit this game. \n";
+            cout << "You can also type quit or q to quit this game. \n" 
+				<< "You can also type menu or m to return to the main menu. \n";
+
+            cout << "You defeat enemies by choosing between the options given to you. \n\n";
             Menu::Pause();
 
             break;
@@ -195,6 +217,20 @@ string program::HandleUserInput()
             status = "Great you went north. Good luck with that.";
             m_ptrCurrentRoom = m_ptrCurrentRoom->ptrNeighborNorth;
 
+            EnterRoom();
+
+      
+
+            if (m_ptrCurrentRoom->name == "LIVING ROOM" && AllMonstersDefeated ())
+            {
+                m_gameWon = true;
+                status = "Get. Go on! Get out of here! You found the exit and defeated your enemies, didn't you?";
+			}
+            else if (Isplayerdeadaf())
+            {
+                                m_gameLost = true;
+								status = "You died. Now I'm kind of stuck with your rotting corpse. Gross";
+            }
         }
         else
         {
@@ -209,6 +245,17 @@ string program::HandleUserInput()
             status = "South is it? sure let's go with that.";
             m_ptrCurrentRoom = m_ptrCurrentRoom->ptrNeighborSouth;
 
+			EnterRoom();
+            if (m_ptrCurrentRoom->name == "LIVING ROOM")
+            {
+                m_gameWon = true;
+                status = "Get. Go on! Get out of here! You found the exit didn't you?";
+            }
+            else if (Isplayerdeadaf())
+            {
+                m_gameLost = true;
+                status = "You died. Now I'm kind of stuck with your rotting corpse. Gross";
+            }
         }
         else
         {
@@ -223,6 +270,17 @@ string program::HandleUserInput()
             status = "Going east sure is a choice. Not like I care.";
             m_ptrCurrentRoom = m_ptrCurrentRoom->ptrNeighborEast;
 
+            EnterRoom();
+            if (m_ptrCurrentRoom->name == "LIVING ROOM")
+            {
+                m_gameWon = true;
+                status = "Get. Go on! Get out of here! You found the exit didn't you?";
+            }
+            else if (Isplayerdeadaf())
+            {
+                m_gameLost = true;
+                status = "You died. Now I'm kind of stuck with your rotting corpse. Gross";
+            }
         }
         else
         {
@@ -237,6 +295,17 @@ string program::HandleUserInput()
             status = "Sure took your time to pick the most basic direction. West you go then.";
             m_ptrCurrentRoom = m_ptrCurrentRoom->ptrNeighborWest;
 
+            EnterRoom();
+            if (m_ptrCurrentRoom->name == "LIVING ROOM")
+            {
+                m_gameWon = true;
+                status = "Get. Go on! Get out of here! You found the exit didn't you?";
+            }
+            else if (Isplayerdeadaf())
+            {
+                m_gameLost = true;
+                status = "You died. Now I'm kind of stuck with your rotting corpse. Gross";
+            }
         }
         else
         {
@@ -257,16 +326,11 @@ string program::HandleUserInput()
 
   // this counts as duplicate code and i couldve coded this to be better
 
-
-
-
-
-
-
-
-
-
 #endif
+
+
+
+
 
 
 
