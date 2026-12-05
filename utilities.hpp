@@ -3,6 +3,7 @@
 #include <iostream>
 #include <string>
 #include <sstream>
+#include "obstacles.h"
 using namespace std;
 
 class Menu {
@@ -97,7 +98,7 @@ string stringUtil::ToString(const T& value)
 	return ss.str();
 }
 
-int stringUtil::StringToInt(const string& str)
+inline int stringUtil::StringToInt(const string& str)
 
 {
 	istringstream ss(str);
@@ -106,7 +107,7 @@ int stringUtil::StringToInt(const string& str)
 	return val;
 }
 
-string stringUtil::ToUpper(const string& val)
+inline string stringUtil::ToUpper(const string& val)
 
 {
 	string upper = "";
@@ -118,7 +119,7 @@ string stringUtil::ToUpper(const string& val)
 	return upper;
 }
 
-string stringUtil::ToLower(const string& val)
+inline string stringUtil::ToLower(const string& val)
 
 {
 	string upper = "";
@@ -129,7 +130,7 @@ string stringUtil::ToLower(const string& val)
 	return upper;
 }
 
-string stringUtil::ColumnText(int colWidth, const string& text)
+inline string stringUtil::ColumnText(int colWidth, const string& text)
 
 {
 	string adjusted = text;
@@ -147,6 +148,15 @@ inline string stringUtil::ColumnText(int colWidth, const string& text, char fill
 
 
 #endif 
+
+
+
+
+
+
+
+
+
 
 
 
