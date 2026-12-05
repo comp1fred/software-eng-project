@@ -6,6 +6,7 @@
 #include <string>
 using namespace std;
 #include "utilities.hpp"
+#include "obstacles.h"
 
 enum Directions {
 	NORTH = 1,
@@ -34,10 +35,10 @@ struct Room {
 	Room* ptrNeighborEast;
 	Room* ptrNeighborWest;
 };
-Room::Room() {
+inline Room::Room() {
 	Setup();
 }
-Room::Room(string name, string description)
+inline Room::Room(string name, string description)
 {
 	Setup(name, description);
 }
@@ -48,7 +49,7 @@ inline void Room::SetNeighbors(Room* ptrNorth, Room* ptrSouth, Room* ptrEast, Ro
 	this->ptrNeighborEast = ptrEast;
 	this->ptrNeighborWest = ptrWest;
 }
-void Room::Setup(string name, string description)
+inline void Room::Setup(string name, string description)
 {
 	this->name = name;
 	this->description = description;
@@ -58,7 +59,8 @@ void Room::Setup(string name, string description)
 	ptrNeighborWest = nullptr;
 }
 
-void Room::OutputRoomInfo() {
+inline void Room::OutputRoomInfo() {
+
 
 	Menu::ClearScreen();
 	Menu::Header(name);
@@ -67,7 +69,7 @@ void Room::OutputRoomInfo() {
 	cout << endl << endl;
 
 }
-void Room::OutputNeighbors()
+inline void Room::OutputNeighbors()
 { 
 	cout << "        You can go : " << endl;
 	if (ptrNeighborNorth != nullptr) {
@@ -84,7 +86,7 @@ void Room::OutputNeighbors()
 	}
 	cout << endl;
 }
-bool Room::CanGo( Directions direction) 
+inline bool Room::CanGo( Directions direction) 
 {
 	if (direction == NORTH && ptrNeighborNorth != nullptr) {
 		return true;
@@ -104,6 +106,10 @@ bool Room::CanGo( Directions direction)
 	}
 }
 #endif
+
+
+
+
 
 
 
