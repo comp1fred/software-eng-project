@@ -1,0 +1,8 @@
+class program
+{
+public:
+    program();
+    void Run();
+
+private:
+    void SetupRooms();
