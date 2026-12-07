@@ -111,7 +111,7 @@ void EnterRoom()
 	
 	CreateMonster();
 	currentMonster = monsterName[monstersDefeated];
-	std::cout << "You enter a room and make eye contact with : " << currentMonster << "!\n";
+	std::cout << "You enter a room and make eye contact with : " << currentMonster << " !\n";
 	sleep(1500);
 	CombatResults = Combat();
 
