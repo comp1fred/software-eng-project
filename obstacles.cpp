@@ -3,7 +3,9 @@
 #include <Windows.h>
 #include "obstacles.h"
 #include <algorithm>
-#include "rooms.hpp"
+#include <array>
+
+
 
 using namespace std;
 
@@ -11,15 +13,17 @@ using namespace std;
 
 
  int level = 0, xp = 0, health = 0, maxHealth = 0, nextlevel = 0, heal = 0;
- int monsterHealth = 0;
  int monsterHP = 0;
  int monsterXP = 0;
  int monsterLevel = 0;
  int monstersDefeated = 0;
 
-std::string monsterName[] = { "The IRS", " Your mother in law", " The goverment" };
-int currentMonsterName = 3;
-std::string currentMonster = " ";
+std::array<std::string, 3> monsterName = {
+"The IRS"
+"Your mother in Law"
+"The goverment"
+};
+
 
 int obstacles() {
 	level = 0;
@@ -85,7 +89,7 @@ void EnterRoom()
 	}
 
 	CreateMonster();
-	currentMonster = monsterName[rand() % currentMonsterName];
+	currentMonster = monsterName[rand() % monsterName.size()];
 	std::cout << "You enter a room and make eye contact with : " << currentMonster << "!\n";
 	Sleep(1000);
 	Combat();
@@ -150,7 +154,7 @@ void combat() {
 		if (PlayerAttack == 1) {
 
 			std::cout << "You attempted to attack the " << currentMonster << " and look at that! you did " << playerDamage << std::endl;
-			monsterHP = monsterHP - playerDamage;
+			DamagePlayer(monsterAttack + 10);
 			Sleep(1000);
 			Combat();
 			if (monsterHP >= 1) {
