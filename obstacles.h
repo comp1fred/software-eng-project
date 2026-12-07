@@ -5,7 +5,7 @@
 
 int obstacles();
 
-void Combat();
+
 void CombatHUD();
 
 void CreateMonster();
