@@ -52,14 +52,7 @@ public :
 		return choice;
 	}
 
-	static void PrintPwd()
-	{
-#if defined(_WIN32) || defined(_WIN64)
-		system("echo %cd%");
-#else
-		system("pwd");
-#endif
-	}
+	
 
 	static void Pause()
 	{
@@ -103,6 +96,10 @@ inline int stringUtil::StringToInt(const string& str)
 	istringstream ss(str);
 	int val;
 	ss >> val;
+	if (! (ss >> val )) { // check for invalid characters
+		return -1;
+	}
+	
 	return val;
 }
 
@@ -112,8 +109,8 @@ inline string stringUtil::ToUpper(const string& val)
 	string upper = "";
 	for (unsigned int i = 0; i < val.size(); i++)
 	{
-		upper += toupper(val[i]);
-
+		upper += static_cast<char>(
+			toupper(static_cast<unsigned char> (val[i]))
 	}
 	return upper;
 }
@@ -124,8 +121,9 @@ inline string stringUtil::ToLower(const string& val)
 	string upper = "";
 	for (unsigned int i = 0; i < val.size(); i++)
 	{
-		upper += tolower(val[i]);
-	}
+		upper += static_cast<char>(
+			tolower(static_cast<unsigned char> (val[i]));
+	};
 	return upper;
 }
 
@@ -138,11 +136,6 @@ inline string stringUtil::ColumnText(int colWidth, const string& text)
 		adjusted += " ";
 	}
 	return adjusted;
-}
-
-inline string stringUtil::ColumnText(int colWidth, const string& text, char fillchar)
-{
-	return string();
 }
 
 
