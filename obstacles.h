@@ -1,12 +1,17 @@
 #pragma once
 #include <iostream>
 
+enum CombatResults {
+	MonsterDefeated,
+	PlayerDefeated
+};
 
-
-int obstacles();
+void Obstacles();
 
 
 void CombatHUD();
+CombatResults Combat();
+
 
 void CreateMonster();
 void EnterRoom();
@@ -15,8 +20,3 @@ void HealPlayer(int amount);
 void DamagePlayer(int amount);
 int GetMonstersDefeated();
 bool AllMonstersDefeated();
-enum CombatResults {
-MonsterDefeated
-PlayerDefeated 
-};
-
