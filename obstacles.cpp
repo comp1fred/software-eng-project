@@ -14,7 +14,7 @@ using namespace std;
 struct Player {
  int level = 0, 
 xp = 0, 
-health = 100, 
+health = 70, 
 maxHealth = 100, 
 nextlevel = 0, 
 heal = 0;
@@ -132,11 +132,13 @@ void EnterRoom()
 		std::cout << "You get " << monsterXP << " XP!\n";
 		xp += monsterXP;
 		Sleep(1500);
-		if (xp >= nextlevel)
+		
+		while (xp >= nextlevel)
 		{
+			xp -= nextlevel;
 			level++;
-			maxhealth += 2;
-			nextlevel += 1;
+			maxHealth += 10;
+			nextlevel += 5;
 			std::cout << "Congratulations! You leveled up to level " << level << " If you even care!\n";
 			Sleep(1500);
 			std::cout << "Your max health is now " << maxHealth << ".\n";
@@ -152,10 +154,7 @@ while (health > 0 && monsterHP > 0) {
 
 	CombatHUD();
 
-	//int PlayerAttack = 8 * level / 2;
 	
-	
-	//if (maxHealth >= 1 && monsterLevel >= 1) {
 
 	int choice;
 	std::cout << "\n";
