@@ -1,12 +1,8 @@
-#ifndef PROGRAM_HPP
-#define PROGRAM_HPP
 #include <iostream>
 #include <string>
 #include <vector>
 #include <limits>
 using namespace std;
-#include "rooms.hpp"
-#include "utilities.hpp"
 #include "obstacles.h"
 #include "program.hpp"
 
@@ -18,7 +14,7 @@ using namespace std;
     bool m_returnToMenu; 
     bool m_gameWon;
     bool m_gameLost;
-};
+
 
 program::program() {
     m_ptrCurrentRoom = nullptr;
@@ -319,7 +315,7 @@ string program::HandleUserInput()
 
   // this counts as duplicate code and i couldve coded this to be better
 
-#endif
+
 
 
 
