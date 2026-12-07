@@ -2,7 +2,7 @@
 #ifndef PROGRAM_HPP
 #define PROGRAM_HPP
 #include <iostream>
-class program
+class program // base class
 {
 public:
     program(); //simple interface
