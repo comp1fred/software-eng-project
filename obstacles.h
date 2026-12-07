@@ -15,4 +15,8 @@ void HealPlayer(int amount);
 void DamagePlayer(int amount);
 int GetMonstersDefeated();
 bool AllMonstersDefeated();
+enum CombatResults {
+MonsterDefeated
+PlayerDefeated 
+};
 
