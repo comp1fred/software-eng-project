@@ -1,7 +1,6 @@
 #ifndef PROGRAM_HPP
 #define PROGRAM_HPP
 #include <iostream>
-using namespace std;
 class program
 {
 public:
