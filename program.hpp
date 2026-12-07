@@ -20,7 +20,7 @@ private:
     int CreateRoom(string name, string description);
     string HandleUserInput();
     Room* m_ptrCurrentRoom;
-    vector<Room*> m_rooms;
+    vector<Room> m_rooms;
     bool n_done;
     bool m_returnToMenu; 
     bool m_gameWon;
@@ -229,7 +229,7 @@ string program::HandleUserInput()
             else if (Isplayerdeadaf())
             {
                                 m_gameLost = true;
-								status = "You died. Now I'm kind of stuck with your rotting corpse. Gross";
+								status = "You died. Now I'm kind of stuck with your rotting corpse. Gross.";
             }
         }
         else
@@ -246,7 +246,7 @@ string program::HandleUserInput()
             m_ptrCurrentRoom = m_ptrCurrentRoom->ptrNeighborSouth;
 
 			EnterRoom();
-            if (m_ptrCurrentRoom->name == "LIVING ROOM")
+            if (m_ptrCurrentRoom->name == "LIVING ROOM" && AllMonstersDefeated ())
             {
                 m_gameWon = true;
                 status = "Get. Go on! Get out of here! You found the exit didn't you?";
@@ -271,7 +271,7 @@ string program::HandleUserInput()
             m_ptrCurrentRoom = m_ptrCurrentRoom->ptrNeighborEast;
 
             EnterRoom();
-            if (m_ptrCurrentRoom->name == "LIVING ROOM")
+            if (m_ptrCurrentRoom->name == "LIVING ROOM" && AllMonstersDefeated ())
             {
                 m_gameWon = true;
                 status = "Get. Go on! Get out of here! You found the exit didn't you?";
@@ -296,7 +296,7 @@ string program::HandleUserInput()
             m_ptrCurrentRoom = m_ptrCurrentRoom->ptrNeighborWest;
 
             EnterRoom();
-            if (m_ptrCurrentRoom->name == "LIVING ROOM")
+            if (m_ptrCurrentRoom->name == "LIVING ROOM" && AllMonstersDefeated ())
             {
                 m_gameWon = true;
                 status = "Get. Go on! Get out of here! You found the exit didn't you?";
