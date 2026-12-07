@@ -8,15 +8,8 @@ using namespace std;
 #include "rooms.hpp"
 #include "utilities.hpp"
 #include "obstacles.h"
+#include "program.hpp"
 
-class program
-{
-public:
-    program();
-    void Run();
-
-private:
-    void SetupRooms();
     int CreateRoom(string name, string description);
     string HandleUserInput();
     Room* m_ptrCurrentRoom;
