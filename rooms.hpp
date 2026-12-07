@@ -4,7 +4,10 @@
 
 #include <iostream>
 #include <string>
+#include "utilities.hpp"
 
+
+using namespace std;
 
 
 
@@ -25,11 +28,11 @@ struct Room {
 	void OutputRoomInfo();
 	void OutputNeighbors();
 	bool CanGo(Directions direction);
-	
 
 
-	string name;
-	string description;
+
+	std::string name;
+	std::string description;
 	Room* ptrNeighborNorth;
 	Room* ptrNeighborSouth;
 	Room* ptrNeighborEast;
@@ -64,29 +67,29 @@ inline void Room::OutputRoomInfo() {
 
 	Menu::ClearScreen();
 	Menu::Header(name);
-	cout << "\t" << description << endl;
+	std::cout << "\t" << description << endl;
 	OutputNeighbors();
-	cout << endl << endl;
+	std::cout << endl << endl;
 
 }
 inline void Room::OutputNeighbors()
-{ 
-	cout << "        You can go : " << endl;
+{
+	std::cout << "        You can go : " << endl;
 	if (ptrNeighborNorth != nullptr) {
-		cout << "          (N)ORTH" << endl;
+		std::cout << "          (N)ORTH" << endl;
 	}
 	if (ptrNeighborSouth != nullptr) {
-		cout << "          (S)OUTH" << endl;
+		std::cout << "          (S)OUTH" << endl;
 	}
 	if (ptrNeighborEast != nullptr) {
-		cout << "          (E)AST" << endl;
+		std::cout << "          (E)AST" << endl;
 	}
 	if (ptrNeighborWest != nullptr) {
-		cout << "          (W)EST" << endl;
+		std::cout << "          (W)EST" << endl;
 	}
-	cout << endl;
+	std::cout << endl;
 }
-inline bool Room::CanGo( Directions direction) 
+inline bool Room::CanGo(Directions direction)
 {
 	if (direction == NORTH && ptrNeighborNorth != nullptr) {
 		return true;
@@ -106,6 +109,10 @@ inline bool Room::CanGo( Directions direction)
 	}
 }
 #endif
+
+
+
+
 
 
 
