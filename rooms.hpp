@@ -5,8 +5,8 @@
 #include <iostream>
 #include <string>
 using namespace std;
-#include "utilities.hpp"
-#include "obstacles.h"
+
+
 
 enum Directions {
 	NORTH = 1,
@@ -73,16 +73,16 @@ inline void Room::OutputNeighbors()
 { 
 	cout << "        You can go : " << endl;
 	if (ptrNeighborNorth != nullptr) {
-		cout << "          (N)orth" << endl;
+		cout << "          (N)ORTH" << endl;
 	}
 	if (ptrNeighborSouth != nullptr) {
-		cout << "          (S)outh" << endl;
+		cout << "          (S)OUTH" << endl;
 	}
 	if (ptrNeighborEast != nullptr) {
-		cout << "          (E)ast" << endl;
+		cout << "          (E)AST" << endl;
 	}
 	if (ptrNeighborWest != nullptr) {
-		cout << "          (W)est" << endl;
+		cout << "          (W)EST" << endl;
 	}
 	cout << endl;
 }
