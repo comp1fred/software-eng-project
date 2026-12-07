@@ -51,9 +51,16 @@ void program::Run() {
 
         cout << "Type the number of your choice and press ENTER : \n\n";
         cout << endl << ">> ";
-        cin >> menuChoice;
-        cin.get();
-        system("cls");
+        if (!(cin >> menuChoice )) {
+			cin.clear();
+			cin.ignore(numeric_limits<streamsize>::max(), '\n');
+			cout << "Invalid.";
+			Menu::pause();
+			continue;
+		}
+		cin.ignore(numeric_limits<streamsize>::max(), '\n');
+			
+			system("cls");
 
         switch (menuChoice) {
         case 1:
