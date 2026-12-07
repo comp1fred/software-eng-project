@@ -110,7 +110,7 @@ void EnterRoom()
 	}
 	
 	CreateMonster();
-	currentMonster = monsterName[rand() % monsterName.size()];
+	currentMonster = monsterName[monstersDefeated];
 	std::cout << "You enter a room and make eye contact with : " << currentMonster << "!\n";
 	sleep(1500);
 	CombatResults = Combat();
@@ -135,7 +135,7 @@ void EnterRoom()
 		if (xp >= nextlevel)
 		{
 			level++;
-			health += 2;
+			maxhealth += 2;
 			nextlevel += 1;
 			std::cout << "Congratulations! You leveled up to level " << level << " If you even care!\n";
 			Sleep(1500);
@@ -147,7 +147,7 @@ void EnterRoom()
 
 }
 
-CombatResults combat() {
+CombatResults Combat() {
 while (health > 0 && monsterHP > 0) {
 
 	CombatHUD();
@@ -290,7 +290,7 @@ void CombatHUD()
 void CreateMonster()
 {
 	
-	monsterLevel = (rand() % 3) + level;
+	monsterLevel = max(1, (rand() % 3) + level; //ensures monsters never deal 0 damage
 	monsterHP = 20 + (monsterLevel * 10);
 	monsterXP = monsterHP;
 	
