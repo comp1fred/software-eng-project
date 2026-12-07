@@ -3,30 +3,31 @@
 #include <iostream>
 #include <string>
 #include <sstream>
+#include <limits>
 
 
 class Menu {
-public :
+public:
 
-	
-	static void Header(const string& header)
+
+	static void Header(const std::string& header)
 	{
 		DrawHorizontalBar(80);
-		string head = " |" + header + " |";
-		cout << " " << head << endl << "  ";
+		std::string head = " |" + header + " |";
+		std::cout << " " << head << std::endl << "  ";
 		DrawHorizontalBar(head.size());
-		cout << endl;
+		std::cout << std::endl;
 
 	}
 	static void DrawHorizontalBar(int width, char symbol = '-')
 	{
 		for (int i = 0; i < width; i++)
 		{
-			cout << symbol;
+			std::cout << symbol;
 		}
-		cout << endl;
+		std::cout << std::endl;
 	}
-	
+
 	static void ClearScreen()
 	{
 #if defined(_WIN32) || defined(_WIN64)
@@ -36,102 +37,102 @@ public :
 #endif
 	}
 
-	
 
-	static string GetStringLine(const string& message = "")
+
+	static std::string GetStringLine(const std::string& message = "")
 	{
 		if (message != "")
 		{
-			cout << "" << message << endl;
+			std::cout << "" << message << std::endl;
 		}
 
-		string choice;
-		cout << endl << ">> ";
-		getline(cin, choice);
-		cout << endl;
+		std::string choice;
+		std::cout << std::endl << ">> ";
+		std::getline(std::cin, choice);
+		std::cout << std::endl;
 		return choice;
 	}
 
-	
+
 
 	static void Pause()
 	{
 #if defined(_WIN32) || defined (_WIN64) || defined (_CYGWIN)
 		system("pause");
 #else
-		cout << "Press ENTER to continue..." << endl;
-		cin.ignore(numeric_limits<streamsize>::max(), '\n');
+       std::cout << "Press ENTER to continue..." << std::endl;
+		std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
 #endif
 	}
 
-	
+
 
 };
 class stringUtil
 {
 public:
 	template <typename T>
-	static string ToString(const T& value);
-	static int StringToInt(const string& str);
-	static string ToUpper(const string& val);
-	static string ToLower(const string& val);
-	string ColumnText(int colWidth, const string& text);
-	static string ColumnText(int colWidth, const string& text, char fillchar = ' ');
+	static std::string ToString(const T& value);
+	static int StringToInt(const std::string& str);
+	static std::string ToUpper(const std::string& val);
+	static std::string ToLower(const std::string& val);
+	std::string ColumnText(int colWidth, const std::string& text);
+	
 
 
- };
+};
 
 template <typename T>
-string stringUtil::ToString(const T& value)
+std::string stringUtil::ToString(const T& value)
 
 {
-	stringstream ss;
+    std::stringstream ss;
 	ss << value;
 	return ss.str();
 }
 
-inline int stringUtil::StringToInt(const string& str)
+inline int stringUtil::StringToInt(const std::string& str)
 
 {
-	istringstream ss(str);
+	std::istringstream ss(str);
 	int val;
 	ss >> val;
-	if (! (ss >> val )) { // check for invalid characters
+	if (!(ss >> val)) { // check for invalid characters
 		return -1;
 	}
-	
+
 	return val;
 }
 
-inline string stringUtil::ToUpper(const string& val)
+inline std::string stringUtil::ToUpper(const std::string& val)
 
 {
-	string upper = "";
+	std::string upper = "";
 	for (unsigned int i = 0; i < val.size(); i++)
 	{
 		upper += static_cast<char>(
-			toupper(static_cast<unsigned char> (val[i]))
+			toupper(static_cast<unsigned char>(val[i])));
 	}
 	return upper;
 }
 
-inline string stringUtil::ToLower(const string& val)
+inline std::string stringUtil::ToLower(const std::string& val)
 
 {
-	string upper = "";
+	std::string upper = "";
 	for (unsigned int i = 0; i < val.size(); i++)
 	{
 		upper += static_cast<char>(
-			tolower(static_cast<unsigned char> (val[i]));
-	};
+			tolower(static_cast<unsigned char>(val[i])));
+	}
 	return upper;
 }
 
-inline string stringUtil::ColumnText(int colWidth, const string& text)
+inline std::string stringUtil::ColumnText(int colWidth, const std::string& text)
 
 {
-	string adjusted = text;
-	for ( int i = 0; i < colWidth - text.size(); i++)
+	std::string adjusted = text;
+	for (int i = 0; i < colWidth - text.size(); i++)
 	{
 		adjusted += " ";
 	}
@@ -140,6 +141,22 @@ inline string stringUtil::ColumnText(int colWidth, const string& text)
 
 
 #endif 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
