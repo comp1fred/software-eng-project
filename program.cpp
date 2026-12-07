@@ -9,7 +9,7 @@ using namespace std;
     int CreateRoom(string name, string description);
     string HandleUserInput();
     Room* m_ptrCurrentRoom;
-    vector<Room> m_rooms;
+    vector<unique_ptr<Room>> m_rooms;
     bool n_done;
     bool m_returnToMenu; 
     bool m_gameWon;
