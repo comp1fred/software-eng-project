@@ -4,7 +4,7 @@
 #include "obstacles.h"
 #include <algorithm>
 #include <array>
-
+#include <limits>
 
 
 using namespace std;
