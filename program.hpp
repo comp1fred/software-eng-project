@@ -10,4 +10,8 @@ public:
 
 private:
     void SetupRooms();
+    bool SaveGame();
+    bool LoadGame();
+ 
 };
+#endif
