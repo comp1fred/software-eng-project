@@ -8,7 +8,7 @@
 
 
 int main() {
-	srand(static_cast<unsigned int>(time(null_ptr)));
+	srand(static_cast<unsigned int>(time(nullptr)));
 program myprogram;
 	myprogram.Run();
 
