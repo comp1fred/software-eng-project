@@ -8,6 +8,7 @@
 
 
 
+
 using namespace std;
 
 int level = 0, xp = 0, health = 70, maxHealth = 100, nextlevel = 0, heal = 0;
@@ -21,12 +22,12 @@ int monsterLevel = 0;
 int monstersDefeated = 0;
 int playersDefeated = 0;
 const int TotalMonsters = 3;
-
+int Score = 0;
 string monsterName[] =
 {
-"The IRS",
-"Your mother in Law",
-"The goverment"
+"THE IRS",
+"YOUR MOTHER IN LAW",
+"THE GOVERNMENT"
 };
 
 string currentMonster;
@@ -42,7 +43,7 @@ void Obstacles()
 	nextlevel = 5;
 	monstersDefeated = 0;
 	playersDefeated = 0;
-
+	Score = 0;
 
 	return;
 }
@@ -136,6 +137,8 @@ void EnterRoom()
 		Sleep(1500);
 		std::cout << "\n\nYou get " << monsterXP << " XP!\n";
 		xp += monsterXP;
+		Score += monsterXP;
+		std::cout << "Your current score is: " << Score << "\n";
 		Sleep(1500);
 
 		while (xp >= nextlevel)
@@ -263,7 +266,7 @@ void CombatHUD()
 		"\n|========================|" << " PLAYER HEALTH : " << health 
 
 		<< "\n\n|" << "MAX HEALTH :" << maxHealth
-		<< " \n\nPlayer level: " << level;
+		<< " \n\nPLAYER LEVEL : " << level;
 	std::cout << " \n-----------------------------------\n\n ";
 
 
