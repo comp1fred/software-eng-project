@@ -12,7 +12,7 @@ void Obstacles();
 void CombatHUD();
 CombatResults Combat();
 
-
+extern int Score;
 void CreateMonster();
 void EnterRoom();
 bool Isplayerdeadaf();
