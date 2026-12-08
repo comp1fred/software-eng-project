@@ -7,6 +7,11 @@ using namespace std;
 #include "program.hpp"
 #include "rooms.hpp"
 #include "utilities.hpp"
+#include <fstream>
+
+
+
+
 
 
 
@@ -19,6 +24,17 @@ bool n_done;
 bool m_returnToMenu;
 bool m_gameWon;
 bool m_gameLost;
+bool m_hasSavedGame = false;
+bool m_hasLoadedGame = false;
+extern int level;
+extern int xp;
+extern int health;
+extern int maxHealth;
+extern int nextlevel;
+extern int monstersDefeated;
+extern int playersDefeated;
+extern int Score;
+
 
 
 program::program() {
@@ -30,6 +46,141 @@ program::program() {
     SetupRooms();
 }
 
+bool program::SaveGame()
+{
+    if (m_gameLost || m_gameWon || Isplayerdeadaf())
+    {
+        return false;
+	}
+
+    ofstream saveFile("Savegame.txt");
+
+    if (!saveFile.is_open())
+    {
+        return false;
+    }
+
+    int currentRoomIndex = -1;
+
+    for (int i = 0; i < static_cast<int>(m_rooms.size()); ++i)
+    {
+        if (m_rooms[i].get() == m_ptrCurrentRoom)
+        {
+            currentRoomIndex = i;
+            break;
+        }
+    }
+
+    if (currentRoomIndex == -1)
+    {
+        return false;
+    }
+
+    saveFile << "room=" << currentRoomIndex << endl;
+    return saveFile.good();
+}
+
+
+bool program::LoadGame()
+{
+    std::ifstream saveFile("Savegame.txt");
+
+    if (!saveFile.is_open())
+    {
+        return false;
+    }
+
+    int savedLevel = 0;
+    int savedXp = 0;
+    int savedNextLevel = 0;
+    int savedHealth = 0;
+    int savedMaxHealth = 0;
+    int savedScore = 0;
+    int savedMonstersDefeated = 0;
+    int savedPlayersDefeated = 0;
+    int savedRoomIndex = -1;
+    std::string line;
+
+    while (std::getline(saveFile, line))
+    {
+        const std::size_t separator = line.find('=');
+
+        if (separator == std::string::npos)
+        {
+            continue;
+        }
+
+        const std::string keyphrase = line.substr(0, separator);
+        const std::string value = line.substr(separator + 1);
+
+        try
+        {
+            if (keyphrase == "room")
+            {
+                savedRoomIndex = std::stoi(value);
+            }
+            else if (keyphrase == "level")
+            {
+                savedLevel = std::stoi(value);
+            }
+            else if (keyphrase == "xp")
+            {
+                savedXp = std::stoi(value);
+            }
+            else if (keyphrase == "nextlevel")
+            {
+                savedNextLevel = std::stoi(value);
+            }
+            else if (keyphrase == "health")
+            {
+                savedHealth = std::stoi(value);
+            }
+            else if (keyphrase == "maxhealth")
+            {
+                savedMaxHealth = std::stoi(value);
+            }
+            else if (keyphrase == "score")
+            {
+                savedScore = std::stoi(value);
+            }
+            else if (keyphrase == "monstersdefeated")
+            {
+                savedMonstersDefeated = std::stoi(value);
+            }
+            else if (keyphrase == "playersdefeated")
+            {
+                savedPlayersDefeated = std::stoi(value);
+			}
+
+            
+        }
+        catch (const std::exception&)
+        {
+            return false;
+        }
+    }
+
+    if (savedRoomIndex < 0 ||
+        savedRoomIndex >= static_cast<int>(m_rooms.size()))
+    {
+        return false;
+    }
+
+    m_ptrCurrentRoom = m_rooms[savedRoomIndex].get();
+    level = savedLevel;
+    xp = savedXp;
+    nextlevel = savedNextLevel;
+    health = savedHealth;
+    maxHealth = savedMaxHealth;
+    Score = savedScore;
+    monstersDefeated = savedMonstersDefeated;
+    playersDefeated = savedPlayersDefeated;
+    m_hasLoadedGame = true;
+
+    return true;
+}
+
+
 void program::Run() {
 
     int menuChoice = 0;
@@ -37,13 +188,13 @@ void program::Run() {
 
         Menu::ClearScreen();
 
-        Menu::Header("Welcome to this Game. So far no vacation.");
+        Menu::Header("WELCOME TO THIS GAME : SO FAR NO VACATION. ");
 
-        cout << "   Welcome Player.\n\n";
+        cout << "\n\nWELCOME PLAYER.\n\n";
 
         cout << "----------------------------------------------------------------\n";
         cout << "\nYou are a salaryman on his day off. Your name is John Work. Not that it matters. \n\n";
-        cout << "Woken up in a strange mannor. \n\n";
+        cout << "Woken up in a strange building. \n\n";
         cout << "Find a way to leave, defeat enemies, the works.\n\n";
         cout << "----------------------------------------------------------------\n";
 
@@ -59,7 +210,7 @@ void program::Run() {
         if (!(cin >> menuChoice)) {
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            cout << "Invalid.";
+            cout << "\n\nYou have made an invalid menu choice.\n\n";
             Menu::Pause();
             continue;
         }
@@ -73,7 +224,13 @@ void program::Run() {
             m_returnToMenu = false;
             m_gameWon = false;
             m_gameLost = false;
-            Obstacles();
+
+            if (!m_hasLoadedGame)
+            {
+                Obstacles();
+            }
+
+            m_hasLoadedGame = false;
 
             while (!n_done && !m_returnToMenu && !m_gameWon && !m_gameLost)
             {
@@ -120,15 +277,28 @@ void program::Run() {
             break;
 
         case 4:
-            cout << "You chose to load the game.I guess. \n";
-            cout << "code statements to load game go here";
-            cin.get();
-            break;
+			if (LoadGame())
+           {
+              cout << "Game loaded successfully.\n";
+           }
+            else
+            {
+               cout << "No valid save file was found.\n";
+            }
 
+            Menu::Pause();
+           break;
         case 5:
-            cout << "You chose to save the game. probably a good choice! \n";
-            cout << "code statements to save game go here";
-            cin.get();
+           if (SaveGame())
+           {
+                cout << "Game was saved succesfully!\n\n";
+            }
+            else
+            {
+                cout << "The game could not be saved.\n";
+            }
+
+            Menu::Pause();
             break;
 
         default:
