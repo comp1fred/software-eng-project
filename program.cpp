@@ -77,6 +77,14 @@ bool program::SaveGame()
     }
 
     saveFile << "room=" << currentRoomIndex << endl;
+    saveFile << "level=" << level << endl;
+    saveFile << "xp=" << xp << endl;
+    saveFile << "nextlevel=" << nextlevel << endl;
+    saveFile << "health=" << health << endl;
+    saveFile << "maxhealth=" << maxHealth << endl;
+    saveFile << "score=" << Score << endl;
+    saveFile << "monstersdefeated=" << monstersDefeated << endl;
+    saveFile << "playersdefeated=" << playersDefeated << endl;
     return saveFile.good();
 }
 
@@ -190,19 +198,19 @@ void program::Run() {
 
         Menu::Header("WELCOME TO THIS GAME : SO FAR NO VACATION. ");
 
-        cout << "\n\nWELCOME PLAYER.\n\n";
+        cout << "\n\n WELCOME PLAYER.\n\n";
 
         cout << "----------------------------------------------------------------\n";
         cout << "\nYou are a salaryman on his day off. Your name is John Work. Not that it matters. \n\n";
         cout << "Woken up in a strange building. \n\n";
         cout << "Find a way to leave, defeat enemies, the works.\n\n";
-        cout << "----------------------------------------------------------------\n";
+        cout << "----------------------------------------------------------------\n\n";
 
         cout << "1. Play the game\n";
         cout << "2. Instructions\n";
         cout << "3. Quit \n";
         cout << "4. Load\n";
-        cout << "5. Save\n";
+        cout << "5. Save\n\n";
 
 
         cout << "Type the number of your choice and press ENTER : \n\n";
@@ -243,11 +251,15 @@ void program::Run() {
             }
             if (m_gameWon)
             {
+                Menu::ClearScreen();
+                Menu::Header("YOU WON!");
                 cout << "Congratulations! You can finally leave this hellhole! Not me though. I'm stuck here for at least the next four years.\n";
                 Menu::Pause();
             }
             else if (m_gameLost)
             {
+                Menu::ClearScreen();
+                Menu::Header("YOU LOST!");
                 cout << "Game Over! You have lost the game. How? \n";
                 Menu::Pause();
             }
@@ -402,22 +414,12 @@ string HandleUserInput()
         {
             status = "Great you went north. Good luck with that.";
             m_ptrCurrentRoom = m_ptrCurrentRoom->ptrNeighborNorth;
+            cout << status << endl;
+            status.clear();
 
             EnterRoom();
-
-
-
-            if (m_ptrCurrentRoom->name == "LIVING ROOM" && AllMonstersDefeated())
-            {
-                m_gameWon = true;
-                status = "Get. Go on! Get out of here! You found the exit and defeated your enemies, didn't you?";
-            }
-            else if (Isplayerdeadaf())
-            {
-                m_gameLost = true;
-                status = "You died. Now I'm kind of stuck with your rotting corpse. Gross.";
-            }
         }
+
         else
         {
             status = "Wrong way buddy. You're just running into walls at this point.";
@@ -430,18 +432,12 @@ string HandleUserInput()
         {
             status = "South is it? sure let's go with that.";
             m_ptrCurrentRoom = m_ptrCurrentRoom->ptrNeighborSouth;
+            cout << status << endl;
+            status.clear();
+
 
             EnterRoom();
-            if (m_ptrCurrentRoom->name == "LIVING ROOM" && AllMonstersDefeated())
-            {
-                m_gameWon = true;
-                status = "Get. Go on! Get out of here! You found the exit didn't you?";
-            }
-            else if (Isplayerdeadaf())
-            {
-                m_gameLost = true;
-                status = "You died. Now I'm kind of stuck with your rotting corpse. Gross";
-            }
+            
         }
         else
         {
@@ -455,18 +451,13 @@ string HandleUserInput()
         {
             status = "Going east sure is a choice. Not like I care.";
             m_ptrCurrentRoom = m_ptrCurrentRoom->ptrNeighborEast;
+            cout << status << endl;
+            status.clear();
 
-            EnterRoom();
-            if (m_ptrCurrentRoom->name == "LIVING ROOM" && AllMonstersDefeated())
-            {
-                m_gameWon = true;
-                status = "Get. Go on! Get out of here! You found the exit didn't you?";
-            }
-            else if (Isplayerdeadaf())
-            {
-                m_gameLost = true;
-                status = "You died. Now I'm kind of stuck with your rotting corpse. Gross";
-            }
+			EnterRoom();
+
+
+            
         }
         else
         {
@@ -480,18 +471,12 @@ string HandleUserInput()
         {
             status = "Sure took your time to pick the most basic direction. West you go then.";
             m_ptrCurrentRoom = m_ptrCurrentRoom->ptrNeighborWest;
+            cout << status << endl;
+            status.clear();
+
 
             EnterRoom();
-            if (m_ptrCurrentRoom->name == "LIVING ROOM" && AllMonstersDefeated())
-            {
-                m_gameWon = true;
-                status = "Get. Go on! Get out of here! You found the exit didn't you?";
-            }
-            else if (Isplayerdeadaf())
-            {
-                m_gameLost = true;
-                status = "You died. Now I'm kind of stuck with your rotting corpse. Gross";
-            }
+          
         }
         else
         {
@@ -502,17 +487,11 @@ string HandleUserInput()
 
     else
     {
-        status = "Unknown command.";
+        status = "Unknown command.\n";
 
     }
     return status;
 }
-
-
-
-// this counts as duplicate code and i couldve coded this to be better
-
-
 
 
 
