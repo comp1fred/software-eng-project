@@ -11,22 +11,21 @@ using namespace std;
 
 
 
-enum Directions {
+enum Directions { //represents valid movement directions in the game, makes it more readable, enum represents a group of constants 
 	NORTH = 1,
 	WEST = 2,
-	CENTER = 3,
 	EAST = 4,
 	SOUTH = 5
 };
 
-struct Room {
-	Room();
-	Room(string name, string description);
-	void SetNeighbors(Room* ptrNorth, Room* ptrSouth, Room* ptrEast, Room* ptrWest);
-	void Setup(string name = " ", string description = " ");
+struct Room { // class structure,  represents a room in the game with its name and description and pointers to the neighboring rooms in each directions
+	Room(); // creates an empty room 
+	Room(string name, string description); // creates room with a name and a description
+	void SetNeighbors(Room* ptrNorth, Room* ptrSouth, Room* ptrEast, Room* ptrWest); // function that sets the neighboring rooms for the current room we are in, takes pointers to the other rooms as parameters.
+	void Setup(string name = " ", string description = " "); // sets room's name and dscription and initializes to nullptr (which means that it points to nothing)
 
-	void OutputRoomInfo();
-	void OutputNeighbors();
+	void OutputRoomInfo(); // clears screen and displays the name and description and the directions u can move in
+	void OutputNeighbors(); // displays only connected rooms 
 	bool CanGo(Directions direction);
 
 
@@ -109,6 +108,7 @@ inline bool Room::CanGo(Directions direction)
 	}
 }
 #endif
+
 
 
 
