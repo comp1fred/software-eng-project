@@ -1,11 +1,11 @@
 #include <iostream>
 #include <string>
-#include <Windows.h>
+#include <ctime>
 #include "obstacles.h"
 #include <algorithm>
-#include <array>
 #include <limits>
-
+#include <Windows.h>
+ 
 
 
 
@@ -45,7 +45,6 @@ void Obstacles()
 	playersDefeated = 0;
 	Score = 0;
 
-	return;
 }
 
 
@@ -109,48 +108,54 @@ void EnterRoom()
 
 	if (encounterChance == 0)
 	{
-		cout << "\n\nLucky you. this room is empty\n";
+		cout << "\n\nLucky you. This room is empty.\n";
 		return;
 	}
 
 	CreateMonster();
 	currentMonster = monsterName[monstersDefeated];
 	std::cout << "\n\nYou enter a room and make eye contact with : " << currentMonster << " !\n";
-	Sleep(1500);
-  
+		 
 	 CombatResults result = Combat();
+
 
 	if (result == PlayerDefeated)
 	{
 		playersDefeated++;
 		std::cout << "You have been defeated by : " << currentMonster << "!\n";
-		Sleep(1500);
+		
 		std::cout << "\n\nGame Over! You have lost the game. How? \n";
-		Sleep(1500);
+		
 		return;
 	}
 
-	else
+	else if (result == Escaped)
+	{
+		std::cout << "\n\nYou have escaped from : " << currentMonster << " !\n";
+		
+		return;
+	}
+
+	else if (result == MonsterDefeated)
 	{
 		monstersDefeated++;
 		std::cout << "\n\nYou have defeated : " << currentMonster << " !\n";
-		Sleep(1500);
+		
 		std::cout << "\n\nYou get " << monsterXP << " XP!\n";
 		xp += monsterXP;
 		Score += monsterXP;
 		std::cout << "Your current score is: " << Score << "\n";
-		Sleep(1500);
+		
 
 		while (xp >= nextlevel)
 		{
 			xp -= nextlevel;
 			level++;
-			maxHealth += 10;
+			
 			nextlevel += 5;
 			std::cout << "\n\nCongratulations! You leveled up to level " << level << " If you even care!\n";
-			Sleep(1500);
-			std::cout << "Your max health is now " << maxHealth << ".\n";
-			Sleep(1500);
+			
+			
 		}
 	}
 
@@ -162,8 +167,8 @@ CombatResults Combat() {
 		CombatHUD();
 
 
-
-		int choice;
+		
+		 int choice;
 		std::cout << "\n";
 		std::cout << "1. Attack\n";
 		std::cout << "2. Block\n";
@@ -174,10 +179,18 @@ CombatResults Combat() {
 
 
 
-		int playerDamage = 10 + (level * 5);
-		int monsterAttack = 6 * monsterLevel / 2;
+		int playerDamage = 8 + (level * 2);
+		int monsterAttack = 8 + ( monsterLevel * 2);
 
-		if (choice == 1) {
+		if (choice != 1 && choice != 2 && choice != 3 ) {
+			cout << "Invalid. Please stop.";
+			cin.clear();
+		 cin.ignore(100000, '\n');
+			continue;
+		}
+
+		
+		else if (choice == 1) {
 			std::cout << "You attempted to attack the " << currentMonster << " and look at that! you did " << playerDamage << std::endl;
 			Sleep(1500);
 			monsterHP -= playerDamage;
@@ -189,60 +202,61 @@ CombatResults Combat() {
 			// Continue to monster's turn
 		}
 
-		std::cout << "\nThe monster charges at you!\n";
+		std::cout << "\nThe monster charges at you!\n\n";
 		Sleep(1500);
 		DamagePlayer(monsterAttack);
-		cout << "After being brutally mauled,, you suffer " << monsterAttack << " Damage! Ouch!\n";
+		cout << "After being brutally mauled,, you suffer " << monsterAttack << " Damage! Ouch!\n\n";
 		Sleep(1500);
-
 		if (health <= 0) {
 			return PlayerDefeated;
 		}
 
-		if (choice == 2) {
-			std::cout << "You decide to block. Sure, why not?\n";
+		else if (choice == 2) {
+			std::cout << "You decide to block. Sure, why not?\n\n";
 			int i = rand() % 100 + 1;
+			
 			if (i <= 50) {
-				std::cout << "Hooray! You blocked that attack! Who would've thought?\n";
-				int heal = level * 10 / 2;
-				std::cout << "You regain " << heal << " health. You're welcome.\n";
+				std::cout << "Hooray! You blocked that attack! Who would've thought?\n\n";
+				
+				int heal = 4 + (level * 2);
 				HealPlayer(heal);
+				std::cout << "You regain " << heal << " health. You're welcome.\n\n";
 				Sleep(1500);
+				
 			}
 			else {
-				std::cout << "\n\nWell. That went smoothly. You got brutally attacked for " << monsterAttack << "\nCurrent HP :" << health << "|" << maxHealth << "\n";
+				std::cout << "\n\nWell. That went smoothly. You got brutally attacked for "  << "\n\n";
+				DamagePlayer(monsterAttack);
 				Sleep(1500);
 			}
 		}
 		else if (choice == 3) {
 			std::cout << "\n\nYou decide to run away. Kind of a cowardly move but I respect it.\n\n";
-			Sleep(1500);
+			
 			int x = rand() % 100 + 1;
 			if (x >= 50) {
 				std::cout << " \n\nEscape successful.\n\n";
+				Sleep(1500);
+				int heal = 4 + (level * 2);
+				HealPlayer(heal);
+				std::cout << "You regain " << heal << " health.Your current health is " << health;
 				Sleep(1000);
-				return PlayerDefeated; // Or another result if you want to handle escape differently
+				return Escaped;
 			}
 			else {
-				std::cout << "\n\nDidn't run fast enough buddy.\n";
-				std::cout << "\nYou get fiercely mauled.\n";
+				std::cout << "\n\nDidn't run fast enough buddy.\n\n";
+				std::cout << "\nYou get fiercely mauled.\n\n";
+				
 				DamagePlayer(monsterAttack);
-				std::cout << "You suffered " << monsterAttack << ". Your current health is " << health << std::endl;
 				Sleep(1500);
 				if (health <= 0) {
 					return PlayerDefeated;
 				}
 			}
 		}
-		else if (choice != 1 && choice != 2 && choice != 3) {
-			std::cout << "Invalid choice.\n";
-			Sleep(500);
-			continue;
-		}
 	}
-	if (health <= 0) {
-		return PlayerDefeated;
-	}
+	
+	return PlayerDefeated;
 }
 
 
@@ -260,14 +274,18 @@ void CombatHUD()
 
 
 	std::cout << " \n\nMONSTER: " << currentMonster << "\n"
-		<< "\n|========================|" << " MONSTER HEALTH " << monsterHP << "\n"
+		<< "\n|========================|" << " MONSTER HEALTH : " << monsterHP << "\n"
 		<< "\n\nMONSTER LEVEL: " << monsterLevel << "\n\n"
 
 		"\n|========================|" << " PLAYER HEALTH : " << health 
 
 		<< "\n\n|" << "MAX HEALTH :" << maxHealth
 		<< " \n\nPLAYER LEVEL : " << level;
+	std::cout << " \n-----------------------------------\n "
+
+	<< " \n\nSCORE : " << Score;
 	std::cout << " \n-----------------------------------\n\n ";
+
 
 
 }
@@ -275,7 +293,7 @@ void CombatHUD()
 
 void CreateMonster()
 {
-
+	
 	monsterLevel = (max(1, (rand() % 3) + level)); //ensures monsters never deal 0 damage
 	monsterHP = 20 + (monsterLevel * 10);
 	monsterXP = monsterHP;
