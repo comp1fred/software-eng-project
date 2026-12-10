@@ -23,6 +23,8 @@ int monstersDefeated = 0;
 int playersDefeated = 0;
 const int TotalMonsters = 3;
 int Score = 0;
+extern bool m_gameLost;
+
 string monsterName[] =
 {
 "THE IRS",
@@ -122,17 +124,17 @@ void EnterRoom()
 	if (result == PlayerDefeated)
 	{
 		playersDefeated++;
+		m_gameLost = true;
 		std::cout << "You have been defeated by : " << currentMonster << "!\n";
 		
 		std::cout << "\n\nGame Over! You have lost the game. How? \n";
 		
 		return;
-	}
-
+	} 
 	else if (result == Escaped)
 	{
-		std::cout << "\n\nYou have escaped from : " << currentMonster << " !\n";
 		
+		Sleep(1500);
 		return;
 	}
 
@@ -151,8 +153,8 @@ void EnterRoom()
 		{
 			xp -= nextlevel;
 			level++;
-			
 			nextlevel += 5;
+			Sleep(1500);
 			std::cout << "\n\nCongratulations! You leveled up to level " << level << " If you even care!\n";
 			
 			
